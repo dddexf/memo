@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+      - 'codex/**'
+  pull_request:
+
+jobs:
+  analyze_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate native shells
+        run: flutter create . --platforms=android,ios
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze
+      - name: Test
+        run: flutter test
+
+  android_smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate native shells
+        run: flutter create . --platforms=android
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Android debug build
+        run: flutter build apk --debug
+
+  ios_smoke:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Generate native shells
+        run: flutter create . --platforms=ios
+      - name: Install dependencies
+        run: flutter pub get
+      - name: iOS simulator build
+        run: flutter build ios --simulator --no-codesign
