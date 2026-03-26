@@ -108,7 +108,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
           notebooks.when(
             data: (items) {
               return DropdownButtonFormField<String?>(
-                value: note?.notebookId,
+                initialValue: note?.notebookId,
                 decoration: const InputDecoration(
                   labelText: 'Notebook',
                   border: OutlineInputBorder(),

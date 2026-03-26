@@ -48,7 +48,7 @@ class NotesPage extends ConsumerWidget {
             child: notebooks.when(
               data: (items) {
                 return DropdownButtonFormField<String?>(
-                  value: selectedNotebookId,
+                  initialValue: selectedNotebookId,
                   decoration: const InputDecoration(
                     labelText: 'Notebook filter',
                     border: OutlineInputBorder(),

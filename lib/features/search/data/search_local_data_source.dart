@@ -91,9 +91,8 @@ class SearchLocalDataSource {
           : '${trimmed.substring(0, 140)}...';
     }
 
-    final start = (index - 30).clamp(0, trimmed.length) as int;
-    final end =
-        (index + normalizedQuery.length + 60).clamp(0, trimmed.length) as int;
+    final int start = (index - 30).clamp(0, trimmed.length);
+    final int end = (index + normalizedQuery.length + 60).clamp(0, trimmed.length);
     final snippet = trimmed.substring(start, end);
     final prefix = start > 0 ? '...' : '';
     final suffix = end < trimmed.length ? '...' : '';
