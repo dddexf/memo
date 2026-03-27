@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/localization/app_l10n.dart';
+
 class ErrorStateCard extends StatelessWidget {
   const ErrorStateCard({
     super.key,
@@ -31,7 +33,7 @@ class ErrorStateCard extends StatelessWidget {
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: onRetry,
-                  child: const Text('Retry'),
+                  child: Text(context.tr(en: 'Retry', zh: '重试')),
                 ),
               ],
             ],

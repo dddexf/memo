@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_l10n.dart';
 import '../../../../shared/presentation/widgets/error_state_card.dart';
 import '../../../notebooks/presentation/controllers/notebooks_controller.dart';
 import '../../../tags/presentation/controllers/tags_controller.dart';
@@ -58,7 +59,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
         appBar: AppBar(),
         body: Center(
           child: ErrorStateCard(
-            title: 'Unable to open note',
+            title: context.tr(en: 'Unable to open note', zh: '无法打开笔记'),
             message: state.errorMessage!,
           ),
         ),
@@ -67,7 +68,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Edit note'),
+        title: Text(context.tr(en: 'Edit note', zh: '编辑笔记')),
         actions: <Widget>[
           if (state.isSaving)
             const Padding(
@@ -87,7 +88,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
               }
             },
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Move to trash',
+            tooltip: context.tr(en: 'Move to trash', zh: '移到回收站'),
           ),
         ],
       ),
@@ -97,8 +98,8 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
           TextField(
             controller: _titleController,
             textInputAction: TextInputAction.next,
-            decoration: const InputDecoration(
-              hintText: 'Title',
+            decoration: InputDecoration(
+              hintText: context.tr(en: 'Title', zh: '标题'),
               border: InputBorder.none,
             ),
             style: Theme.of(context).textTheme.headlineSmall,
@@ -109,14 +110,14 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
             data: (items) {
               return DropdownButtonFormField<String?>(
                 initialValue: note?.notebookId,
-                decoration: const InputDecoration(
-                  labelText: 'Notebook',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: context.tr(en: 'Notebook', zh: '分组'),
+                  border: const OutlineInputBorder(),
                 ),
                 items: <DropdownMenuItem<String?>>[
-                  const DropdownMenuItem<String?>(
+                  DropdownMenuItem<String?>(
                     value: null,
-                    child: Text('No notebook'),
+                    child: Text(context.tr(en: 'No notebook', zh: '不放入分组')),
                   ),
                   ...items.map(
                     (notebook) => DropdownMenuItem<String?>(
@@ -141,7 +142,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: <Widget>[
                       Text(
-                        'Tags',
+                        context.tr(en: 'Tags', zh: '标签'),
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       TextButton.icon(
@@ -157,7 +158,7 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
                           await controller.setTagSelection(tag.id, true);
                         },
                         icon: const Icon(Icons.add),
-                        label: const Text('Add tag'),
+                        label: Text(context.tr(en: 'Add tag', zh: '添加标签')),
                       ),
                     ],
                   ),
@@ -187,9 +188,9 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
             controller: _contentController,
             minLines: 12,
             maxLines: null,
-            decoration: const InputDecoration(
-              hintText: 'Write your note...',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              hintText: context.tr(en: 'Write your note...', zh: '写点什么...'),
+              border: const OutlineInputBorder(),
               alignLabelWithHint: true,
             ),
             onChanged: controller.setContent,
@@ -197,8 +198,8 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
           const SizedBox(height: 12),
           Text(
             state.lastSavedAt == null
-                ? 'Changes save automatically.'
-                : 'Last saved at '
+                ? context.tr(en: 'Changes save automatically.', zh: '内容会自动保存。')
+                : '${context.tr(en: 'Last saved at ', zh: '最近保存于')}'
                     '${TimeOfDay.fromDateTime(state.lastSavedAt!).format(context)}',
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -220,20 +221,22 @@ class _NoteEditorPageState extends ConsumerState<NoteEditorPage> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('New tag'),
+          title: Text(context.tr(en: 'New tag', zh: '新建标签')),
           content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(labelText: 'Tag name'),
+            decoration: InputDecoration(
+              labelText: context.tr(en: 'Tag name', zh: '标签名称'),
+            ),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(context.tr(en: 'Cancel', zh: '取消')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-              child: const Text('Save'),
+              child: Text(context.tr(en: 'Save', zh: '保存')),
             ),
           ],
         );

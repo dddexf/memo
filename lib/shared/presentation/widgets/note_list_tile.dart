@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../app/localization/app_l10n.dart';
 import '../../../features/notes/domain/note.dart';
 
 class NoteListTile extends StatelessWidget {
@@ -28,14 +29,18 @@ class NoteListTile extends StatelessWidget {
         onDelete != null ||
         onRestore != null ||
         onDeleteForever != null;
-    final preview = note.content.trim().isEmpty ? 'Empty note' : note.content.trim();
+    final preview = note.content.trim().isEmpty
+        ? context.tr(en: 'Empty note', zh: '空白笔记')
+        : note.content.trim();
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: ListTile(
         onTap: onTap,
         title: Text(
-          note.title.trim().isEmpty ? 'Untitled' : note.title.trim(),
+          note.title.trim().isEmpty
+              ? context.tr(en: 'Untitled', zh: '无标题')
+              : note.title.trim(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -69,22 +74,26 @@ class NoteListTile extends StatelessWidget {
                   if (onTogglePin != null)
                     PopupMenuItem<String>(
                       value: 'pin',
-                      child: Text(note.isPinned ? 'Unpin' : 'Pin'),
+                      child: Text(
+                        note.isPinned
+                            ? context.tr(en: 'Unpin', zh: '取消置顶')
+                            : context.tr(en: 'Pin', zh: '置顶'),
+                      ),
                     ),
                   if (onDelete != null)
-                    const PopupMenuItem<String>(
+                    PopupMenuItem<String>(
                       value: 'delete',
-                      child: Text('Move to trash'),
+                      child: Text(context.tr(en: 'Move to trash', zh: '移到回收站')),
                     ),
                   if (onRestore != null)
-                    const PopupMenuItem<String>(
+                    PopupMenuItem<String>(
                       value: 'restore',
-                      child: Text('Restore'),
+                      child: Text(context.tr(en: 'Restore', zh: '恢复')),
                     ),
                   if (onDeleteForever != null)
-                    const PopupMenuItem<String>(
+                    PopupMenuItem<String>(
                       value: 'delete_forever',
-                      child: Text('Delete forever'),
+                      child: Text(context.tr(en: 'Delete forever', zh: '彻底删除')),
                     ),
                 ],
               )

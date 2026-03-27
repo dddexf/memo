@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_l10n.dart';
 import '../../../../shared/presentation/widgets/app_async_collection_view.dart';
 import '../../../notes/presentation/controllers/notes_controller.dart';
 import '../controllers/notebooks_controller.dart';
@@ -14,7 +15,7 @@ class NotebooksPage extends ConsumerWidget {
     final notebooks = ref.watch(notebooksControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Notebooks')),
+      appBar: AppBar(title: Text(context.tr(en: 'Notebooks', zh: '分组'))),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           final name = await _showNotebookDialog(context);
@@ -27,8 +28,11 @@ class NotebooksPage extends ConsumerWidget {
       ),
       body: AppAsyncCollectionView(
         value: notebooks,
-        emptyTitle: 'No notebooks',
-        emptyMessage: 'Create a notebook to organize your notes.',
+        emptyTitle: context.tr(en: 'No notebooks', zh: '还没有分组'),
+        emptyMessage: context.tr(
+          en: 'Create a notebook to organize your notes.',
+          zh: '创建分组来整理笔记。',
+        ),
         onRetry: () => ref.invalidate(notebooksControllerProvider),
         builder: (context, items) {
           return ListView(
@@ -37,8 +41,10 @@ class NotebooksPage extends ConsumerWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 child: ListTile(
                   leading: const Icon(Icons.apps_outlined),
-                  title: const Text('All notebooks'),
-                  subtitle: const Text('Show every active note'),
+                  title: Text(context.tr(en: 'All notebooks', zh: '全部分组')),
+                  subtitle: Text(
+                    context.tr(en: 'Show every active note', zh: '显示所有活动笔记'),
+                  ),
                   onTap: () {
                     ref.read(selectedNotebookIdProvider.notifier).state = null;
                     context.pop();
@@ -52,7 +58,9 @@ class NotebooksPage extends ConsumerWidget {
                   child: ListTile(
                     leading: const Icon(Icons.folder_outlined),
                     title: Text(notebook.name),
-                    subtitle: const Text('Tap to filter the notes list'),
+                    subtitle: Text(
+                      context.tr(en: 'Tap to filter the notes list', zh: '点击后筛选备忘录列表'),
+                    ),
                     onTap: () {
                       ref.read(selectedNotebookIdProvider.notifier).state =
                           notebook.id;
@@ -74,20 +82,22 @@ class NotebooksPage extends ConsumerWidget {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('New notebook'),
+          title: Text(context.tr(en: 'New notebook', zh: '新建分组')),
           content: TextField(
             controller: controller,
             autofocus: true,
-            decoration: const InputDecoration(labelText: 'Notebook name'),
+            decoration: InputDecoration(
+              labelText: context.tr(en: 'Notebook name', zh: '分组名称'),
+            ),
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancel'),
+              child: Text(context.tr(en: 'Cancel', zh: '取消')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-              child: const Text('Create'),
+              child: Text(context.tr(en: 'Create', zh: '创建')),
             ),
           ],
         );

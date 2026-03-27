@@ -16,9 +16,23 @@ class SettingsController extends AsyncNotifier<AppSettings> {
   }
 
   Future<void> setThemeMode(ThemeMode themeMode) async {
-    final current =
-        state.valueOrNull ?? const AppSettings(themeMode: ThemeMode.system);
+    final current = state.valueOrNull ??
+        const AppSettings(
+          themeMode: ThemeMode.system,
+          appLanguage: AppLanguage.english,
+        );
     final updated = current.copyWith(themeMode: themeMode);
+    state = AsyncData(updated);
+    await ref.read(settingsRepositoryProvider).save(updated);
+  }
+
+  Future<void> setAppLanguage(AppLanguage appLanguage) async {
+    final current = state.valueOrNull ??
+        const AppSettings(
+          themeMode: ThemeMode.system,
+          appLanguage: AppLanguage.english,
+        );
+    final updated = current.copyWith(appLanguage: appLanguage);
     state = AsyncData(updated);
     await ref.read(settingsRepositoryProvider).save(updated);
   }

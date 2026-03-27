@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../app/localization/app_l10n.dart';
 import '../../../../shared/presentation/widgets/app_async_collection_view.dart';
 import '../../../../shared/presentation/widgets/note_list_tile.dart';
 import '../controllers/trash_controller.dart';
@@ -13,12 +14,14 @@ class TrashPage extends ConsumerWidget {
     final trashNotes = ref.watch(trashControllerProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Trash')),
+      appBar: AppBar(title: Text(context.tr(en: 'Trash', zh: '回收站'))),
       body: AppAsyncCollectionView(
         value: trashNotes,
-        emptyTitle: 'Trash is empty',
-        emptyMessage:
-            'Deleted notes stay here until you restore or remove them.',
+        emptyTitle: context.tr(en: 'Trash is empty', zh: '回收站为空'),
+        emptyMessage: context.tr(
+          en: 'Deleted notes stay here until you restore or remove them.',
+          zh: '删除的笔记会先放在这里，你可以恢复或彻底删除。',
+        ),
         onRetry: () => ref.invalidate(trashControllerProvider),
         builder: (context, items) {
           return ListView.builder(

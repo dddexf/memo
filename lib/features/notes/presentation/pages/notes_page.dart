@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/localization/app_l10n.dart';
 import '../../../../shared/presentation/widgets/app_async_collection_view.dart';
 import '../../../../shared/presentation/widgets/app_shell_scaffold.dart';
 import '../../../../shared/presentation/widgets/note_list_tile.dart';
@@ -18,18 +19,18 @@ class NotesPage extends ConsumerWidget {
     final selectedNotebookId = ref.watch(selectedNotebookIdProvider);
 
     return AppShellScaffold(
-      title: 'Notes',
+      title: context.tr(en: 'Notes', zh: '备忘录'),
       selectedIndex: 0,
       actions: <Widget>[
         IconButton(
           onPressed: () => context.push('/notebooks'),
           icon: const Icon(Icons.folder_outlined),
-          tooltip: 'Notebooks',
+          tooltip: context.tr(en: 'Notebooks', zh: '分组'),
         ),
         IconButton(
           onPressed: () => context.push('/trash'),
           icon: const Icon(Icons.delete_outline),
-          tooltip: 'Trash',
+          tooltip: context.tr(en: 'Trash', zh: '回收站'),
         ),
       ],
       floatingActionButton: FloatingActionButton(
@@ -49,14 +50,14 @@ class NotesPage extends ConsumerWidget {
               data: (items) {
                 return DropdownButtonFormField<String?>(
                   initialValue: selectedNotebookId,
-                  decoration: const InputDecoration(
-                    labelText: 'Notebook filter',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: context.tr(en: 'Notebook filter', zh: '分组筛选'),
+                    border: const OutlineInputBorder(),
                   ),
                   items: <DropdownMenuItem<String?>>[
-                    const DropdownMenuItem<String?>(
+                    DropdownMenuItem<String?>(
                       value: null,
-                      child: Text('All notebooks'),
+                      child: Text(context.tr(en: 'All notebooks', zh: '全部分组')),
                     ),
                     ...items.map(
                       (notebook) => DropdownMenuItem<String?>(
@@ -78,9 +79,11 @@ class NotesPage extends ConsumerWidget {
           Expanded(
             child: AppAsyncCollectionView(
               value: notes,
-              emptyTitle: 'No notes yet',
-              emptyMessage:
-                  'Create a note to start your offline memo workspace.',
+              emptyTitle: context.tr(en: 'No notes yet', zh: '还没有笔记'),
+              emptyMessage: context.tr(
+                en: 'Create a note to start your offline memo workspace.',
+                zh: '新建一条笔记，开始你的离线备忘录。',
+              ),
               onRetry: () => ref.invalidate(notesControllerProvider),
               builder: (context, items) {
                 return ListView.builder(

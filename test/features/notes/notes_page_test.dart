@@ -23,7 +23,10 @@ void main() {
             _FakeNotebookRepository(<Notebook>[]),
           ),
         ],
-        child: const MaterialApp(home: NotesPage()),
+        child: const MaterialApp(
+          locale: Locale('en'),
+          home: NotesPage(),
+        ),
       ),
     );
 
@@ -56,7 +59,10 @@ void main() {
             _FakeNotebookRepository(<Notebook>[]),
           ),
         ],
-        child: const MaterialApp(home: NotesPage()),
+        child: const MaterialApp(
+          locale: Locale('en'),
+          home: NotesPage(),
+        ),
       ),
     );
 
