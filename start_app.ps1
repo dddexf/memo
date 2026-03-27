@@ -3,7 +3,7 @@ param(
     [int]$TimeoutSeconds = 180
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 
 if (-not (Get-Command flutter -ErrorAction SilentlyContinue)) {
     throw "flutter is not in PATH. Please open a terminal where Flutter is available."
